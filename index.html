@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>همراه یار دانش‌آموز - پشتیبان هوشمند تحصیلی</title>
+    <link rel="stylesheet" href="https://cdn.fontcdn.ir/Font/Persian/IranSans/IranSans.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'IranSans', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7fdfc;
+            color: #333;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        :root {
+            --primary-color: #0ea5e9;
+            --secondary-color: #0891b2;
+            --accent-color: #06b6d4;
+            --light-color: #ecfeff;
+            --dark-color: #164e63;
+            --text-color: #334155;
+            --text-light: #64748b;
+            --shadow: 0 4px 12px rgba(6, 182, 212, 0.15);
+            --transition: all 0.3s ease;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* هدر و منو */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.2rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 12px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .logo:hover i {
+            transform: rotate(15deg);
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 6px;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 0;
+            height: 2px;
+            background-color: white;
+            transition: var(--transition);
+        }
+        
+        nav a:hover:after, nav a.active:after {
+            width: 70%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .mobile-menu-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        /* بخش اصلی */
+        .main-banner {
+            background: linear-gradient(rgba(14, 165, 233, 0.85), rgba(8, 145, 178, 0.9));
+            color: white;
+            text-align: center;
+            padding: 80px 20px 40px;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .banner-illustration {
+            position: absolute;
+            left: 5%;
+            bottom: 0;
+            width: 400px;
+            height: 300px;
+            background-image: url('https://demo.timecode.ir/00-05/07/795232/student-illustration-795232.jpg');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.9;
+            z-index: 1;
+        }
+        
+        .main-banner h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .main-banner p {
+            font-size: 1.2rem;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: white;
+            color: var(--primary-color);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .cta-button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(to left, var(--accent-color), var(--secondary-color));
+            transition: var(--transition);
+            z-index: -1;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            color: white;
+        }
+        
+        .cta-button:hover:before {
+            width: 100%;
+            right: auto;
+            left: 0;
+        }
+        
+        /* بخش‌های محتوا */
+        .section-title {
+            text-align: center;
+            color: var(--dark-color);
+            font-size: 2rem;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 5px solid var(--accent-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to left, var(--primary-color), var(--accent-color));
+            transform: translateX(-100%);
+            transition: var(--transition);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.2);
+        }
+        
+        .card:hover:before {
+            transform: translateX(0);
+        }
+        
+        .card h3 {
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h3 i {
+            color: var(--accent-color);
+            transition: var(--transition);
+        }
+        
+        .card:hover h3 i {
+            transform: scale(1.2);
+        }
+        
+        /* بخش پرسش سوال */
+        .question-box {
+            background-color: var(--light-color);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 60px;
+            border: 2px dashed var(--accent-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .question-box:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.05) 0%, rgba(6, 182, 212, 0) 70%);
+            z-index: 0;
+        }
+        
+        .question-box > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .question-box h3 {
+            color: var(--dark-color);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 20px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: 'IranSans', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            resize: vertical;
+            min-height: 150px;
+            transition: var(--transition);
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+            background-color: white;
+        }
+        
+        .btn {
+            background: linear-gradient(to left, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'IranSans', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(to left, var(--accent-color), var(--primary-color));
+            transition: var(--transition);
+            z-index: 1;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(14, 165, 233, 0.4);
+        }
+        
+        .btn:hover:before {
+            width: 100%;
+            right: auto;
+            left: 0;
+        }
+        
+        .btn span {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .ai-response {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            border-right: 5px solid var(--accent-color);
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ai-response:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background-image: url('https://demo.timecode.ir/00-05/07/795232/student-illustration-795232.jpg');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.05;
+            transform: rotate(10deg);
+        }
+        
+        .ai-response.show {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .response-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        /* نمونه سوالات */
+        .sample-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .sample-question {
+            background-color: var(--light-color);
+            border: 1px solid var(--accent-color);
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sample-question:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 100%;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+            z-index: 0;
+        }
+        
+        .sample-question:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(6, 182, 212, 0.2);
+        }
+        
+        .sample-question:hover:before {
+            width: 100%;
+        }
+        
+        .sample-question span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* فوتر */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+            position: relative;
+        }
+        
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--light-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+        
+        .footer-section:hover h3:after {
+            width: 80px;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 12px;
+            transition: var(--transition);
+        }
+        
+        .footer-section ul li:hover {
+            transform: translateX(-5px);
+        }
+        
+        .footer-section ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-section ul li a:hover {
+            color: var(--accent-color);
+        }
+        
+        .owner-info {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+            font-size: 1.1rem;
+        }
+        
+        .owner-info strong {
+            color: var(--accent-color);
+            transition: var(--transition);
+        }
+        
+        .owner-info:hover strong {
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+        }
+        
+        /* تصاویر بخش‌ها */
+        .section-with-image {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .section-with-image.reverse {
+            flex-direction: row-reverse;
+        }
+        
+        .section-image {
+            flex: 1;
+            min-height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .section-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .section-content {
+            flex: 1;
+        }
+        
+        .illustration-1 {
+            background: linear-gradient(rgba(14, 165, 233, 0.1), rgba(8, 145, 178, 0.1)), url('https://demo.timecode.ir/00-05/07/795232/student-illustration-795232.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .illustration-2 {
+            background: linear-gradient(rgba(14, 165, 233, 0.1), rgba(8, 145, 178, 0.1)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .illustration-3 {
+            background: linear-gradient(rgba(14, 165, 233, 0.1), rgba(8, 145, 178, 0.1)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* ریسپانسیو */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .main-banner h2 {
+                font-size: 2rem;
+            }
+            
+            .banner-illustration {
+                width: 300px;
+                height: 250px;
+                left: 50%;
+                transform: translateX(-50%);
+                opacity: 0.3;
+            }
+            
+            .section-with-image {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                left: 20px;
+                top: 20px;
+            }
+            
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 20px;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .question-box {
+                padding: 25px;
+            }
+            
+            .main-banner {
+                padding: 60px 20px 30px;
+            }
+            
+            .banner-illustration {
+                width: 250px;
+                height: 200px;
+            }
+        }
+        
+        /* بخش مخفی */
+        .hidden-section {
+            display: none;
+        }
+        
+        .hidden-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* انیمیشن‌ها */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* دکمه بازگشت به بالا */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(to left, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- هدر و منو -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <div class="logo">
+                    <i class="fas fa-graduation-cap floating"></i>
+                    <h1>همراه یار دانش‌آموز</h1>
+                </div>
+                
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#home" class="active">خانه</a></li>
+                        <li><a href="#about">درباره ما</a></li>
+                        <li><a href="#experiences">تجربیات مشترک</a></li>
+                        <li><a href="#faq">سوالات متداول</a></li>
+                        <li><a href="#top-products">محصولات برتر</a></li>
+                        <li><a href="#new-products">محصولات جدید</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- بنر اصلی -->
+    <section class="main-banner" id="home">
+        <div class="banner-illustration floating"></div>
+        <div class="container">
+            <div class="banner-content">
+                <h2>پشتیبان هوشمند تحصیلی شما</h2>
+                <p>با کمک هوش مصنوعی دیپ سیک، سوالات درسی خود را بپرسید، نمونه سوالات امتحانی دریافت کنید و راه حل‌های گام به گام را مشاهده نمایید. بهترین همراه برای موفقیت در امتحانات!</p>
+                <a href="#ask-question" class="cta-button">
+                    <i class="fas fa-question-circle"></i> سوال خود را بپرسید
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- بخش پرسش سوال -->
+        <section id="ask-question" class="question-box">
+            <h3><i class="fas fa-robot"></i> پرسش از هوش مصنوعی همراه</h3>
+            <p>هر سوال درسی که دارید اینجا مطرح کنید. هوش مصنوعی دیپ سیک به شما پاسخ می‌دهد و نمونه سوالات مرتبط پیشنهاد می‌کند.</p>
+            
+            <textarea id="questionInput" placeholder="مثال: نحوه حل معادلات درجه دوم را توضیح دهید یا تفاوت میتوز و میوز چیست؟"></textarea>
+            
+            <button class="btn" id="askBtn">
+                <span><i class="fas fa-paper-plane"></i> دریافت پاسخ و نمونه سوال</span>
+            </button>
+            
+            <div class="ai-response" id="aiResponse">
+                <div class="response-header">
+                    <i class="fas fa-brain"></i>
+                    <h4>پاسخ هوش مصنوعی همراه یار:</h4>
+                </div>
+                <div id="responseContent">
+                    <!-- پاسخ اینجا نمایش داده می‌شود -->
+                </div>
+                <div id="sampleQuestions" style="margin-top: 25px;">
+                    <h5><i class="fas fa-file-alt"></i> نمونه سوالات پیشنهادی:</h5>
+                    <!-- نمونه سوالات اینجا نمایش داده می‌شود -->
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <h4><i class="fas fa-lightbulb"></i> سوالات نمونه برای شروع:</h4>
+                <div class="sample-questions">
+                    <div class="sample-question" data-question="فرمول حل معادله درجه دوم چیست و چگونه استفاده می‌شود؟">
+                        <span>ریاضی - معادله درجه دوم</span>
+                    </div>
+                    <div class="sample-question" data-question="تفاوت سلول پروکاریوتی و یوکاریوتی چیست؟">
+                        <span>زیست‌شناسی - انواع سلول</span>
+                    </div>
+                    <div class="sample-question" data-question="قانون دوم نیوتن را توضیح دهید و مثال بزنید.">
+                        <span>فیزیک - قوانین نیوتن</span>
+                    </div>
+                    <div class="sample-question" data-question="واکنش خنثی شدن اسید و باز را با مثال شرح دهید.">
+                        <span>شیمی - اسید و باز</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش درباره ما -->
+        <section id="about" class="hidden-section">
+            <h2 class="section-title">درباره ما</h2>
+            
+            <div class="section-with-image">
+                <div class="section-image illustration-1"></div>
+                <div class="section-content">
+                    <div class="card">
+                        <h3><i class="fas fa-info-circle"></i> همراه یار دانش‌آموز کیست؟</h3>
+                        <p>ما یک تیم متشکل از معلمان باتجربه، برنامه‌نویسان و متخصصان هوش مصنوعی هستیم که با هدف کمک به دانش‌آموزان ایرانی در سراسر کشور تشکیل شده‌ایم. ماموریت ما ارائه راهکارهای آموزشی هوشمند و در دسترس برای همه دانش‌آموزان است.</p>
+                        <p>با استفاده از تکنولوژی هوش مصنوعی دیپ سیک، سیستم پاسخگویی هوشمندی ایجاد کرده‌ایم که می‌تواند به سوالات درسی پاسخ دهد، نمونه سوالات امتحانی تولید کند و راه حل‌های گام به گام ارائه دهد.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-grid">
+                <div class="card">
+                    <h3><i class="fas fa-users"></i> اعضای تیم</h3>
+                    <p>اعضای تیم ما شامل ۱۵ معلم با سابقه آموزشی بیش از ۱۰ سال، ۸ برنامه‌نویس متخصص و ۵ پژوهشگر حوزه هوش مصنوعی هستند که با همکاری هم این پلتفرم آموزشی را توسعه داده‌اند.</p>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-bullseye"></i> ماموریت ما</h3>
+                    <p>ایجاد دسترسی برابر به آموزش باکیفیت برای تمام دانش‌آموزان ایرانی، کاهش استرس امتحانات و افزایش لذت یادگیری از طریق تکنولوژی‌های نوین آموزشی.</p>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-history"></i> تاریخچه</h3>
+                    <p>شروع فعالیت از سال ۱۴۰۰ با یک گروه کوچک ۵ نفره و توسعه به یک پلتفرم جامع با بیش از ۵۰ هزار کاربر فعال در سراسر کشور.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش تجربیات مشترک -->
+        <section id="experiences" class="hidden-section">
+            <h2 class="section-title">تجربیات مشترک</h2>
+            
+            <div class="section-with-image reverse">
+                <div class="section-image illustration-2"></div>
+                <div class="section-content">
+                    <div class="card">
+                        <h3><i class="fas fa-chart-line"></i> تجربه موفق دانش‌آموزان</h3>
+                        <p>بیش از ۵۰۰۰ دانش‌آموز از سراسر ایران از خدمات همراه یار استفاده کرده‌اند. میانگین بهبود نمرات این دانش‌آموزان ۲۵٪ بوده است.</p>
+                        <p>دانش‌آموزان گزارش داده‌اند که با استفاده از نمونه سوالات و راه حل‌های ارائه شده، اعتماد به نفس بیشتری در جلسات امتحان پیدا کرده‌اند.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-grid">
+                <div class="card">
+                    <h3><i class="fas fa-percentage"></i> آمار موفقیت</h3>
+                    <p>۹۲٪ کاربران رضایت کامل از پاسخ‌های دریافت شده داشته‌اند.</p>
+                    <p>۸۷٪ دانش‌آموزان اعلام کرده‌اند که نمونه سوالات پیشنهادی مشابه سوالات امتحانی آن‌ها بوده است.</p>
+                    <p>میزان مراجعه مجدد کاربران به پلتفرم: ۷۸٪</p>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-trophy"></i> دستاوردها</h3>
+                    <p>برنده جایزه بهترین اپلیکیشن آموزشی سال ۱۴۰۲</p>
+                    <p>مورد تایید انجمن معلمان ایران</p>
+                    <p>همکاری با ۵۰ مدرسه در سراسر کشور</p>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-heart"></i> نظرات کاربران</h3>
+                    <p>"با کمک همراه یار توانستم نمره ریاضی‌ام را از ۱۴ به ۱۹ برسانم." - فاطمه، پایه نهم</p>
+                    <p>"نمونه سوالات پیشنهادی عینا در امتحانم آمد!" - امیرحسین، پایه یازدهم</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش سوالات متداول -->
+        <section id="faq" class="hidden-section">
+            <h2 class="section-title">سوالات متداول</h2>
+            
+            <div class="section-with-image">
+                <div class="section-image illustration-3"></div>
+                <div class="section-content">
+                    <div class="card">
+                        <h3><i class="fas fa-question-circle"></i> پرسش‌های پرتکرار</h3>
+                        <p>در این بخش به رایج‌ترین سوالات کاربران پاسخ داده‌ایم. اگر سوالی دارید که در اینجا نیست، می‌توانید از بخش پرسش سوال استفاده کنید.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-grid">
+                <div class="card">
+                    <h3><i class="fas fa-question"></i> چگونه از همراه یار استفاده کنم؟</h3>
+                    <p>کافیست در بخش پرسش سوال، سوال درسی خود را وارد کنید. سیستم هوش مصنوعی طی چند ثانیه پاسخ مفصلی به شما ارائه می‌دهد و نمونه سوالات مرتبط پیشنهاد می‌کند.</p>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-question"></i> آیا استفاده از همراه یار رایگان است؟</h3>
+                    <p>بله، خدمات پایه شامل پرسش سوال و دریافت پاسخ کاملا رایگان است. برخی خدمات پیشرفته مانند مشاوره تخصصی با معلمان، امکان اشتراک دارد.</p>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-question"></i> پاسخ‌ها چقدر قابل اعتماد هستند؟</h3>
+                    <p>تمام پاسخ‌ها توسط تیم معلمان بررسی و تایید می‌شوند. سیستم هوش مصنوعی با استفاده از منابع معتبر درسی آموزش دیده و مرتبا به روز می‌شود.</p>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-question"></i> برای کدام پایه‌های تحصیلی مناسب است؟</h3>
+                    <p>همراه یار برای دانش‌آموزان تمام مقاطع تحصیلی از ابتدایی تا دبیرستان مناسب است و مطالب همه دروس را پوشش می‌دهد.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش محصولات برتر -->
+        <section id="top-products" class="hidden-section">
+            <h2 class="section-title">محصولات برتر</h2>
+            
+            <div class="content-grid">
+                <div class="card">
+                    <h3><i class="fas fa-star"></i> بسته طلایی امتحانات</h3>
+                    <p>شامل نمونه سوالات امتحانی ۵ سال اخیر تمام دروس + پاسخ تشریحی + نکات طلایی هر درس</p>
+                    <p><strong>قیمت: ۱۵۰,۰۰۰ تومان</strong></p>
+                    <div style="margin-top: 15px;">
+                        <button class="btn" style="padding: 10px 20px; font-size: 0.9rem;">
+                            <span>خرید محصول</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-star"></i> دوره فشرده ریاضی</h3>
+                    <p>آموزش کامل ریاضی هر پایه در ۲۰ ساعت ویدیوی آموزشی + تمرینات تعاملی + آزمون‌های مرحله‌ای</p>
+                    <p><strong>قیمت: ۲۰۰,۰۰۰ تومان</strong></p>
+                    <div style="margin-top: 15px;">
+                        <button class="btn" style="padding: 10px 20px; font-size: 0.9rem;">
+                            <span>خرید محصول</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-star"></i> مشاوره هوشمند تحصیلی</h3>
+                    <p>برنامه‌ریزی شخصی‌شده تحصیلی + پیگیری هفتگی + جلسات مشاوره با معلمان برتر</p>
+                    <p><strong>ماهانه: ۳۰۰,۰۰۰ تومان</strong></p>
+                    <div style="margin-top: 15px;">
+                        <button class="btn" style="padding: 10px 20px; font-size: 0.9rem;">
+                            <span>خرید محصول</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش محصولات جدید -->
+        <section id="new-products" class="hidden-section">
+            <h2 class="section-title">محصولات جدید</h2>
+            
+            <div class="content-grid">
+                <div class="card">
+                    <h3><i class="fas fa-rocket"></i> اپلیکیشن همراه یار</h3>
+                    <p>نسخه موبایل همراه یار با قابلیت‌های بیشتر شامل آزمون‌ساز هوشمند، کارنامه تحلیلی و یادآور مطالعه</p>
+                    <p><strong>رایگان با پرداخت درون برنامه‌ای</strong></p>
+                    <div style="margin-top: 15px;">
+                        <button class="btn" style="padding: 10px 20px; font-size: 0.9rem; background: linear-gradient(to left, #10b981, #059669);">
+                            <span>دانلود اپلیکیشن</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-video"></i> کلاس‌های آنلاین زنده</h3>
+                    <p>کلاس‌های آنلاین تعاملی با معلمان برتر کشور برای رفع اشکال گروهی و جمع‌بندی دروس</p>
+                    <p><strong>جلسه‌ای: ۵۰,۰۰۰ تومان</strong></p>
+                    <div style="margin-top: 15px;">
+                        <button class="btn" style="padding: 10px 20px; font-size: 0.9rem;">
+                            <span>رزرو کلاس</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-gamepad"></i> بازی‌های آموزشی</h3>
+                    <p>یادگیری دروس مختلف از طریق بازی‌های جذاب و تعاملی برای مقاطع ابتدایی و متوسطه اول</p>
+                    <p><strong>اشتراک ماهانه: ۸۰,۰۰۰ تومان</strong></p>
+                    <div style="margin-top: 15px;">
+                        <button class="btn" style="padding: 10px 20px; font-size: 0.9rem;">
+                            <span>شروع بازی</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- دکمه بازگشت به بالا -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- فوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>تماس با ما</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-phone"></i> تلفن: ۰۲۱-۱۲۳۴۵۶۷۸</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> ایمیل: info@hamrah-yar.ir</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> آدرس: تهران، خیابان ولیعصر، پلاک ۱۰۰۰</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> ساعت کاری: ۸ صبح تا ۸ شب</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>لینک‌های مفید</h3>
+                    <ul>
+                        <li><a href="#about"><i class="fas fa-info-circle"></i> درباره ما</a></li>
+                        <li><a href="#experiences"><i class="fas fa-share-alt"></i> تجربیات مشترک</a></li>
+                        <li><a href="#faq"><i class="fas fa-question-circle"></i> سوالات متداول</a></li>
+                        <li><a href="#top-products"><i class="fas fa-crown"></i> محصولات برتر</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>شبکه‌های اجتماعی</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-instagram"></i> اینستاگرام</a></li>
+                        <li><a href="#"><i class="fab fa-telegram"></i> تلگرام</a></li>
+                        <li><a href="#"><i class="fab fa-whatsapp"></i> واتس‌اپ</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> یوتیوب</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="owner-info">
+                <p><strong>مالک سایت:</strong> نرم افزار واحد دانش</p>
+                <p>همه حقوق این سایت متعلق به نرم افزار واحد دانش می‌باشد. © ۱۴۰۳</p>
+                <p style="margin-top: 10px; font-size: 0.9rem;">این سایت با استفاده از هوش مصنوعی دیپ سیک توسعه یافته است</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // داده‌های پاسخ‌های هوش مصنوعی
+        const aiResponses = {
+            "معادله درجه دوم": {
+                answer: "معادله درجه دوم به فرم کلی ax² + bx + c = 0 است. برای حل آن می‌توان از روش‌های زیر استفاده کرد:<br><br>۱) روش تجزیه: اگر معادله قابل تجزیه باشد.<br>۲) روش مربع کامل: با کامل کردن مربع.<br>۳) فرمول عمومی: x = [-b ± √(b² - 4ac)] / 2a<br><br>مثال: برای معادله x² - 5x + 6 = 0<br>a=1, b=-5, c=6<br>Δ = b² - 4ac = 25 - 24 = 1<br>x = [5 ± √1] / 2 = [5 ± 1] / 2<br>پاسخ: x₁ = 3, x₂ = 2",
+                samples: [
+                    "حل معادله x² + 4x + 4 = 0",
+                    "معادله 2x² - 8x + 6 = 0 را حل کنید",
+                    "ریشه‌های معادله x² - 7x + 12 = 0 چیست؟"
+                ]
+            },
+            "سلول پروکاریوتی و یوکاریوتی": {
+                answer: "تفاوت‌های اصلی سلول‌های پروکاریوتی و یوکاریوتی:<br><br><strong>سلول پروکاریوتی:</strong><br>۱) هسته مشخص و غشادار ندارد<br>۲) اندامک‌های غشادار ندارد<br>۳) اندازه کوچک‌تر (۱-۱۰ میکرومتر)<br>۴) ساختار ساده‌تر<br>۵) مثال: باکتری‌ها<br><br><strong>سلول یوکاریوتی:</strong><br>۱) هسته مشخص با غشای هسته دارد<br>۲) دارای اندامک‌های غشادار (میتوکندری، شبکه آندوپلاسمی و...)<br>۳) اندازه بزرگ‌تر (۱۰-۱۰۰ میکرومتر)<br>۴) ساختار پیچیده‌تر<br>۵) مثال: سلول‌های گیاهی، جانوری و قارچی",
+                samples: [
+                    "مقایسه ساختار سلول گیاهی و جانوری",
+                    "وظایف میتوکندری در سلول",
+                    "تفاوت دیواره سلولی و غشای سلولی"
+                ]
+            },
+            "قانون دوم نیوتن": {
+                answer: "قانون دوم نیوتن بیان می‌کند: شتاب یک جسم با نیروی خالص وارد بر آن نسبت مستقیم و با جرم آن نسبت معکوس دارد.<br><br>فرمول: F = m × a<br>که در آن:<br>F = نیروی خالص وارد بر جسم (نیوتن)<br>m = جرم جسم (کیلوگرم)<br>a = شتاب جسم (متر بر مجذور ثانیه)<br><br>مثال: اگر به جسمی با جرم ۵ کیلوگرم، نیروی ۲۰ نیوتن وارد شود:<br>a = F/m = 20/5 = 4 m/s²",
+                samples: [
+                    "محاسبه نیروی لازم برای حرکت جسم ۱۰ کیلوگرمی با شتاب ۲ m/s²",
+                    "اثر افزایش جرم بر شتاب در قانون دوم نیوتن",
+                    "حل مسئله جسمی روی سطح شیبدار با استفاده از قانون دوم نیوتن"
+                ]
+            },
+            "اسید و باز": {
+                answer: "واکنش خنثی شدن اسید و باز: در این واکنش، اسید و باز با هم ترکیب شده و نمک و آب تولید می‌کنند.<br><br>فرمول کلی: اسید + باز → نمک + آب<br><br>مثال: واکنش هیدروکلریک اسید با سدیم هیدروکسید:<br>HCl + NaOH → NaCl + H₂O<br><br>ویژگی‌های واکنش خنثی شدن:<br>۱) گرماده است<br>۲) pH به حدود ۷ می‌رسد<br>۳) یون‌های H⁺ و OH⁻ با هم ترکیب شده و آب تشکیل می‌دهند<br>۴) نمک تشکیل شده ممکن است در آب محلول یا نامحلول باشد",
+                samples: [
+                    "واکنش سولفوریک اسید با پتاسیم هیدروکسید",
+                    "محاسبه pH محلول حاصل از خنثی شدن",
+                    "تشخیص اسید و باز در واکنش خنثی شدن"
+                ]
+            }
+        };
+        
+        // عناصر DOM
+        const questionInput = document.getElementById('questionInput');
+        const askBtn = document.getElementById('askBtn');
+        const aiResponse = document.getElementById('aiResponse');
+        const responseContent = document.getElementById('responseContent');
+        const sampleQuestionsDiv = document.getElementById('sampleQuestions');
+        const sampleQuestions = document.querySelectorAll('.sample-question');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        const navLinks = document.querySelectorAll('nav a');
+        const sections = document.querySelectorAll('.hidden-section');
+        const backToTop = document.getElementById('backToTop');
+        
+        // مدیریت منو
+        mobileMenuBtn.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+            this.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // مدیریت کلیک روی لینک‌های منو
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // حذف کلاس active از همه لینک‌ها
+                navLinks.forEach(l => l.classList.remove('active'));
+                // اضافه کردن کلاس active به لینک کلیک شده
+                this.classList.add('active');
+                
+                const targetId = this.getAttribute('href').substring(1);
+                
+                // مخفی کردن همه بخش‌ها
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // نمایش بخش مربوطه
+                if (targetId !== 'home') {
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                        // اسکرول به بخش
+                        targetSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                } else {
+                    // اسکرول به بالای صفحه
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+                
+                // بستن منو در حالت موبایل
+                if (window.innerWidth <= 768) {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        });
+        
+        // مدیریت کلیک روی سوالات نمونه
+        sampleQuestions.forEach(question => {
+            question.addEventListener('click', function() {
+                const questionText = this.getAttribute('data-question');
+                questionInput.value = questionText;
+                
+                // اسکرول به بخش پرسش
+                document.getElementById('ask-question').scrollIntoView({ behavior: 'smooth' });
+                
+                // هایلایت کردن textarea
+                questionInput.focus();
+            });
+        });
+        
+        // مدیریت کلیک روی دکمه پرسش
+        askBtn.addEventListener('click', function() {
+            const question = questionInput.value.trim();
+            
+            if (question === '') {
+                alert('لطفا سوال خود را وارد کنید');
+                questionInput.focus();
+                return;
+            }
+            
+            // شبیه‌سازی پردازش سوال
+            askBtn.innerHTML = '<span><i class="fas fa-spinner fa-spin"></i> در حال پردازش...</span>';
+            askBtn.disabled = true;
+            
+            // شبیه‌سازی تاخیر پردازش
+            setTimeout(() => {
+                generateAIResponse(question);
+                askBtn.innerHTML = '<span><i class="fas fa-paper-plane"></i> دریافت پاسخ و نمونه سوال</span>';
+                askBtn.disabled = false;
+            }, 1500);
+        });
+        
+        // تابع تولید پاسخ هوش مصنوعی
+        function generateAIResponse(question) {
+            let answer = "";
+            let samples = [];
+            
+            // بررسی کلیدواژه‌های سوال
+            if (question.includes('معادله') && (question.includes('درجه دوم') || question.includes('درجه 2'))) {
+                answer = aiResponses["معادله درجه دوم"].answer;
+                samples = aiResponses["معادله درجه دوم"].samples;
+            } else if (question.includes('سلول') && (question.includes('پروکاریوتی') || question.includes('یوکاریوتی'))) {
+                answer = aiResponses["سلول پروکاریوتی و یوکاریوتی"].answer;
+                samples = aiResponses["سلول پروکاریوتی و یوکاریوتی"].samples;
+            } else if (question.includes('قانون') && question.includes('نیوتن')) {
+                answer = aiResponses["قانون دوم نیوتن"].answer;
+                samples = aiResponses["قانون دوم نیوتن"].samples;
+            } else if (question.includes('اسید') && question.includes('باز')) {
+                answer = aiResponses["اسید و باز"].answer;
+                samples = aiResponses["اسید و باز"].samples;
+            } else {
+                answer = `برای سوال "<strong>${question}</strong>" پیشنهاد می‌کنم:<br><br>
+                ۱) ابتدا فصل مربوطه در کتاب درسی خود را با دقت مطالعه کنید.<br>
+                ۲) مثال‌های حل شده کتاب را تحلیل کنید.<br>
+                ۳) از معلم خود کمک بگیرید.<br>
+                ۴) تمرینات بیشتری حل کنید.<br><br>
+                <em>توجه: پاسخ دقیق‌تر به منابع تخصصی نیاز دارد.</em>`;
+                
+                samples = [
+                    "مفاهیم پایه این موضوع را مرور کنید",
+                    "تمرینات کتاب درسی را حل کنید",
+                    "از نمونه سوالات امتحانی سال قبل استفاده کنید"
+                ];
+            }
+            
+            // نمایش پاسخ
+            responseContent.innerHTML = answer;
+            
+            // نمایش نمونه سوالات
+            let samplesHTML = '<div class="sample-questions" style="margin-top: 15px;">';
+            samples.forEach(sample => {
+                samplesHTML += `<div class="sample-question" data-question="${sample}"><span>${sample}</span></div>`;
+            });
+            samplesHTML += '</div>';
+            
+            sampleQuestionsDiv.innerHTML = '<h5><i class="fas fa-file-alt"></i> نمونه سوالات پیشنهادی:</h5>' + samplesHTML;
+            
+            // نمایش بخش پاسخ
+            aiResponse.classList.add('show');
+            
+            // اضافه کردن مجدد event listener به سوالات نمونه جدید
+            document.querySelectorAll('#sampleQuestions .sample-question').forEach(q => {
+                q.addEventListener('click', function() {
+                    questionInput.value = this.getAttribute('data-question');
+                    questionInput.focus();
+                });
+            });
+            
+            // اسکرول به پاسخ
+            aiResponse.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        // مدیریت کلیک خارج از منو برای بستن منو در موبایل
+        document.addEventListener('click', function(e) {
+            if (window.innerWidth <= 768 && 
+                !mainNav.contains(e.target) && 
+                !mobileMenuBtn.contains(e.target) &&
+                mainNav.classList.contains('active')) {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+        
+        // تنظیم بخش فعال بر اساس اسکرول
+        window.addEventListener('scroll', function() {
+            let current = '';
+            const sectionsAll = document.querySelectorAll('section');
+            
+            sectionsAll.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            if (current) {
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            // نمایش/پنهان کردن دکمه بازگشت به بالا
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+        
+        // مدیریت دکمه بازگشت به بالا
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // انیمیشن‌های hover روی کارت‌ها
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // پیش‌نمایش یک سوال نمونه
+        questionInput.value = "فرمول حل معادله درجه دوم چیست و چگونه استفاده می‌شود؟";
+        
+        // انیمیشن ورود صفحه
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
